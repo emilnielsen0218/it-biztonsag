@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Biztonság – Feladatok & Megoldások</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+
+  :root {
+    --bg: #0a0e17;
+    --bg2: #0f1520;
+    --panel: #111827;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #00ff9d;
+    --accent3: #ff6b35;
+    --text: #c9d8e8;
+    --text-dim: #5a7a99;
+    --code-bg: #060c14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 48px 40px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(0,212,255,0.05) 0%, transparent 100%);
+  }
+
+  header .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  header h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(0,212,255,0.3);
+  }
+
+  header h1 span { color: var(--accent); }
+
+  header p {
+    margin-top: 8px;
+    color: var(--text-dim);
+    font-size: 14px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* Search bar */
+  .search-wrap {
+    position: relative;
+    z-index: 1;
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-wrap input {
+    width: 100%;
+    max-width: 500px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    padding: 10px 16px 10px 40px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--text-dim); }
+
+  .search-wrap .icon {
+    position: absolute;
+    left: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  /* Main layout */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* Task card */
+  .task {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    animation: fadeIn 0.4s ease both;
+  }
+
+  .task:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .task:nth-child(1)  { animation-delay: 0.02s; }
+  .task:nth-child(2)  { animation-delay: 0.04s; }
+  .task:nth-child(3)  { animation-delay: 0.06s; }
+  .task:nth-child(4)  { animation-delay: 0.08s; }
+  .task:nth-child(5)  { animation-delay: 0.10s; }
+  .task:nth-child(6)  { animation-delay: 0.12s; }
+  .task:nth-child(7)  { animation-delay: 0.14s; }
+  .task:nth-child(8)  { animation-delay: 0.16s; }
+  .task:nth-child(9)  { animation-delay: 0.18s; }
+  .task:nth-child(10) { animation-delay: 0.20s; }
+  .task:nth-child(11) { animation-delay: 0.22s; }
+  .task:nth-child(12) { animation-delay: 0.24s; }
+  .task:nth-child(13) { animation-delay: 0.26s; }
+  .task:nth-child(14) { animation-delay: 0.28s; }
+  .task:nth-child(15) { animation-delay: 0.30s; }
+
+  .task-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .task-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .task-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e8f0f8;
+    flex: 1;
+    letter-spacing: 0.3px;
+  }
+
+  .task-toggle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px;
+    color: var(--text-dim);
+    transition: transform 0.25s, color 0.2s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .task.open .task-toggle {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  .task-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .task.open .task-body { display: block; }
+
+  .solution-block {
+    margin-top: 16px;
+  }
+
+  .solution-block + .solution-block {
+    margin-top: 12px;
+  }
+
+  .sol-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.7;
+  }
+
+  .sol-label.alt { color: var(--accent3); }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  pre.alt { border-left-color: var(--accent3); }
+
+  code {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: #7dd3fc;
+    line-height: 1.7;
+  }
+
+  code .comment { color: var(--text-dim); }
+  code .cmd     { color: var(--accent2); }
+  code .flag    { color: #fbbf24; }
+  code .path    { color: #f9a8d4; }
+  code .val     { color: var(--accent); }
+
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background 0.2s;
+  }
+
+  .copy-btn:hover { background: rgba(0,212,255,0.2); }
+  .copy-btn.copied { color: var(--accent2); border-color: var(--accent2); }
+
+  /* Category badges */
+  .badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  .badge-acl  { background: rgba(0,212,255,0.1);  color: var(--accent);  border: 1px solid rgba(0,212,255,0.3); }
+  .badge-user { background: rgba(0,255,157,0.1);  color: var(--accent2); border: 1px solid rgba(0,255,157,0.3); }
+  .badge-disk { background: rgba(255,107,53,0.1); color: var(--accent3); border: 1px solid rgba(255,107,53,0.3); }
+  .badge-crypto { background: rgba(168,85,247,0.1); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+  .badge-perm { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+
+  /* No results */
+  #no-results {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 600px) {
+    header, .search-wrap, main { padding-left: 16px; padding-right: 16px; }
+    .search-wrap .icon { left: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">// AlmaLinux &nbsp;·&nbsp; IT Biztonság &nbsp;·&nbsp; Parancssor</div>
+  <h1>IT <span>Biztonság</span> Feladatok</h1>
+  <p>$ 15 feladat &nbsp;|&nbsp; több lehetséges megoldással</p>
+</header>
+
+<div class="search-wrap">
+  <span class="icon">⌕</span>
+  <input type="text" id="search" placeholder="Keresés a feladatok között...">
+</div>
+
+<main>
+  <div id="no-results">// Nincs találat a keresési feltételre.</div>
+
+  <!-- 1 -->
+  <div class="task" data-keywords="acl setfacl operator olvasasi jog 200986">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 01</span>
+      <span class="task-title">
+        Adj olvasási jogot az <code>operator</code> felhasználónak a <code>/root/200986.txt</code> fájlhoz ACL bejegyzéssel
+        <span class="badge badge-acl">ACL</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">setfacl</span> <span class="flag">-m</span> <span class="val">user:operator:r</span> <span class="path">/root/200986.txt</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 (rövidítve)</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">setfacl</span> <span class="flag">-m</span> <span class="val">u:operator:r</span> <span class="path">/root/200986.txt</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="task" data-keywords="useradd user200985 jelszó zárolás passwd lock">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 02</span>
+      <span class="task-title">
+        Készítsen új <code>user200985</code> nevű felhasználót és zárólja a jelszavát
+        <span class="badge badge-user">USER</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">useradd</span> user200985
+<span class="cmd">passwd</span> <span class="flag">-l</span> user200985</code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">useradd</span> user200985
+<span class="cmd">usermod</span> <span class="flag">-L</span> user200985</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="task" data-keywords="fdisk sdc particio ext2 mount ro olvasható">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 03</span>
+      <span class="task-title">
+        Hozzon létre <code>/dev/sdc1</code> partíciót, formázza ext2-re, csatolja csak olvashatóként a <code>/mnt</code>-re
+        <span class="badge badge-disk">DISK</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// 1. Partíció létrehozása</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">fdisk</span> <span class="path">/dev/sdc</span>
+<span class="comment"># n → p → 1 → Enter → Enter → w</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label">// 2. Formázás ext2-re</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">mkfs.ext2</span> <span class="path">/dev/sdc1</span>
+<span class="comment"># vagy: mke2fs /dev/sdc1</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label">// 3. Csak olvasható csatolás</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">mount</span> <span class="flag">-o ro</span> <span class="path">/dev/sdc1</span> <span class="path">/mnt</span>
+<span class="comment"># vagy: mount --read-only /dev/sdc1 /mnt</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="task" data-keywords="dd fajl letrehozas 200988 bajt dat">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 04</span>
+      <span class="task-title">
+        Készítsen 200988 bájt méretű állományt <code>/root/200988.dat</code> néven
+        <span class="badge badge-disk">FILE</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1 – dd (nullák)</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">dd</span> <span class="flag">if=</span><span class="path">/dev/zero</span> <span class="flag">of=</span><span class="path">/root/200988.dat</span> <span class="flag">bs=</span><span class="val">1</span> <span class="flag">count=</span><span class="val">200988</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – truncate</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">truncate</span> <span class="flag">-s</span> <span class="val">200988</span> <span class="path">/root/200988.dat</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="task" data-keywords="chage lejarat datum user200989 2025">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 05</span>
+      <span class="task-title">
+        Állítsa be a <code>user200989</code> fiók lejárati dátumát: <code>2025-01-01</code>
+        <span class="badge badge-user">USER</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1 – chage</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chage</span> <span class="flag">-E</span> <span class="val">2025-01-01</span> user200989</code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – usermod</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">usermod</span> <span class="flag">-e</span> <span class="val">2025-01-01</span> user200989</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="task" data-keywords="chmod 000 setfacl jogosultsag torlese 200990 key">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 06</span>
+      <span class="task-title">
+        Távolítson el minden jogosultságot a <code>/root/200990.key</code> fájlról
+        <span class="badge badge-perm">PERM</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chmod</span> <span class="val">000</span> <span class="path">/root/200990.key</span>
+<span class="cmd">setfacl</span> <span class="flag">-b</span> <span class="path">/root/200990.key</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chmod</span> <span class="val">a=</span> <span class="path">/root/200990.key</span>
+<span class="cmd">setfacl</span> <span class="flag">-b</span> <span class="path">/root/200990.key</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="task" data-keywords="find tulajdonos root 200991 ans">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 07</span>
+      <span class="task-title">
+        Keresse meg a nem root tulajdonosú fájlt a <code>/root/200991</code> katalógusban → <code>/root/200991.ans</code>
+        <span class="badge badge-perm">FIND</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">find</span> <span class="path">/root/200991</span> <span class="flag">! -user</span> root &gt; <span class="path">/root/200991.ans</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">find</span> <span class="path">/root/200991</span> <span class="flag">-not -user</span> root &gt; <span class="path">/root/200991.ans</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="task" data-keywords="luks cryptsetup titkositott 200993 cbsvc mount cp">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 08</span>
+      <span class="task-title">
+        LUKS titkosított fájlrendszer (<code>/root/200993</code>) visszafejtése és tartalom másolása <code>/root</code>-ba
+        <span class="badge badge-crypto">CRYPTO</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás (jelszó: cbsvc)</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">cryptsetup</span> luksOpen <span class="path">/root/200993</span> titkos
+<span class="comment"># jelszó megadása: cbsvc</span>
+<span class="cmd">mount</span> <span class="path">/dev/mapper/titkos</span> <span class="path">/mnt</span>
+<span class="cmd">cp</span> <span class="flag">-r</span> <span class="path">/mnt/*</span> <span class="path">/root/</span>
+<span class="cmd">umount</span> <span class="path">/mnt</span>
+<span class="cmd">cryptsetup</span> luksClose titkos</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="task" data-keywords="chmod 444 csak olvashato 200994">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 09</span>
+      <span class="task-title">
+        Tegye csak olvashatóvá a <code>/root/200994.txt</code> fájlt mindenki számára
+        <span class="badge badge-perm">PERM</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1 – numerikus</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chmod</span> <span class="val">444</span> <span class="path">/root/200994.txt</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – szimbolikus</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chmod</span> <span class="val">a=r</span> <span class="path">/root/200994.txt</span>
+<span class="comment"># vagy: chmod ugo=r /root/200994.txt</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="task" data-keywords="openssl sign sha256 privat kulcs 200987 alairas">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 10</span>
+      <span class="task-title">
+        Írja alá a <code>/root/200987.txt</code> fájlt privát kulccsal (SHA-256) → <code>/root/200987.sign</code>
+        <span class="badge badge-crypto">CRYPTO</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// 1. Kulcs mentése fájlba</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">echo</span> <span class="val">"MIICdgIBADANBghki9w...."</span> &gt; <span class="path">/root/privatekey.pem</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label">// 2. Aláírás – Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl dgst</span> <span class="flag">-sha256 -sign</span> <span class="path">/root/privatekey.pem</span> <span class="flag">-out</span> <span class="path">/root/200987.sign</span> <span class="path">/root/200987.txt</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – pkeyutl</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl pkeyutl</span> <span class="flag">-sign -inkey</span> <span class="path">/root/privatekey.pem</span> <span class="flag">-in</span> <span class="path">/root/200987.txt</span> <span class="flag">-out</span> <span class="path">/root/200987.sign</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="task" data-keywords="openssl des-ede pbkdf2 visszafejtes 200995 enc">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 11</span>
+      <span class="task-title">
+        Fejtse vissza a <code>/root/200995.enc</code> fájlt (DES-EDE + PBKDF2, jelszó: 200955)
+        <span class="badge badge-crypto">CRYPTO</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1 – -pass pass:</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl enc</span> <span class="flag">-des-ede -d -pbkdf2 -pass pass:</span><span class="val">200955</span> <span class="flag">-in</span> <span class="path">/root/200995.enc</span> <span class="flag">-out</span> <span class="path">/root/200995.txt</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – -k</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl enc</span> <span class="flag">-des-ede -d -pbkdf2 -k</span> <span class="val">200955</span> <span class="flag">-in</span> <span class="path">/root/200995.enc</span> <span class="flag">-out</span> <span class="path">/root/200995.txt</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="task" data-keywords="rsa 512 privat kulcs pkcs8 genpkey 200996 pem">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 12</span>
+      <span class="task-title">
+        Készítsen 512 bites RSA privát kulcsot PKCS8 formátumban → <code>/root/200996.pem</code>
+        <span class="badge badge-crypto">CRYPTO</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1 – genpkey</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl genpkey</span> <span class="flag">-algorithm RSA -pkeyopt rsa_keygen_bits:</span><span class="val">512</span> <span class="flag">-out</span> <span class="path">/root/200996.pem</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – genrsa + pkcs8</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl genrsa</span> <span class="val">512</span> | <span class="cmd">openssl pkcs8</span> <span class="flag">-topk8 -nocrypt -out</span> <span class="path">/root/200996.pem</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="task" data-keywords="onalairt tanusitvany self my-company eu CN openssl x509">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 13</span>
+      <span class="task-title">
+        Készítsen önaláírt tanúsítványt a <code>self.my-company.eu</code> (CN) részére
+        <span class="badge badge-crypto">CRYPTO</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1 – 2048 bit</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl req</span> <span class="flag">-x509 -newkey rsa:</span><span class="val">2048</span> <span class="flag">-keyout</span> <span class="path">/root/self.my-company.eu.key</span> <span class="flag">-out</span> <span class="path">/root/self.my-company.eu.crt</span> <span class="flag">-days</span> <span class="val">365</span> <span class="flag">-nodes -subj</span> <span class="val">"/CN=self.my-company.eu"</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – 4096 bit</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl req</span> <span class="flag">-x509 -newkey rsa:</span><span class="val">4096</span> <span class="flag">-keyout</span> <span class="path">/root/self.my-company.eu.key</span> <span class="flag">-out</span> <span class="path">/root/self.my-company.eu.crt</span> <span class="flag">-days</span> <span class="val">365</span> <span class="flag">-nodes -subj</span> <span class="val">"/CN=self.my-company.eu"</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="task" data-keywords="chown tulajdonos operator 200999">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 14</span>
+      <span class="task-title">
+        Állítsa át a <code>/root/200999.txt</code> tulajdonosát <code>operator</code> felhasználóra
+        <span class="badge badge-perm">PERM</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chown</span> operator <span class="path">/root/200999.txt</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">chown</span> operator: <span class="path">/root/200999.txt</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="task" data-keywords="tanusitvany kiallitas csr 200998 200997 CA openssl x509">
+    <div class="task-header" onclick="toggle(this)">
+      <span class="task-num">TASK 15</span>
+      <span class="task-title">
+        Állítson ki tanúsítványt a <code>/root/200998.csr</code> alapján, <code>/root/200997.crt</code> CA-val → <code>/root/200998.crt</code>
+        <span class="badge badge-crypto">CRYPTO</span>
+      </span>
+      <span class="task-toggle">+</span>
+    </div>
+    <div class="task-body">
+      <div class="solution-block">
+        <div class="sol-label">// Megoldás 1</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl x509</span> <span class="flag">-req -in</span> <span class="path">/root/200998.csr</span> <span class="flag">-CA</span> <span class="path">/root/200997.crt</span> <span class="flag">-CAkey</span> <span class="path">/root/200997.key</span> <span class="flag">-CAcreateserial -out</span> <span class="path">/root/200998.crt</span></code></pre>
+      </div>
+      <div class="solution-block">
+        <div class="sol-label alt">// Megoldás 2 – érvényességi idővel</div>
+        <pre class="alt"><button class="copy-btn" onclick="copyCode(this)">COPY</button><code><span class="cmd">openssl x509</span> <span class="flag">-req -in</span> <span class="path">/root/200998.csr</span> <span class="flag">-CA</span> <span class="path">/root/200997.crt</span> <span class="flag">-CAkey</span> <span class="path">/root/200997.key</span> <span class="flag">-CAcreateserial -days</span> <span class="val">365</span> <span class="flag">-out</span> <span class="path">/root/200998.crt</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>// IT BIZTONSÁG &nbsp;·&nbsp; ALMALINUX &nbsp;·&nbsp; MINDEN JOG FENNTARTVA</footer>
+
+<script>
+  function toggle(header) {
+    const task = header.parentElement;
+    task.classList.toggle('open');
+  }
+
+  function copyCode(btn) {
+    const pre = btn.parentElement;
+    const text = pre.innerText.replace('COPY\n', '').replace('COPIED\n', '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'COPIED';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'COPY';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Search
+  document.getElementById('search').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    const tasks = document.querySelectorAll('.task');
+    let found = 0;
+    tasks.forEach(t => {
+      const kw = t.dataset.keywords || '';
+      const title = t.querySelector('.task-title').innerText.toLowerCase();
+      const body = t.querySelector('.task-body').innerText.toLowerCase();
+      const match = !q || kw.includes(q) || title.includes(q) || body.includes(q);
+      t.style.display = match ? '' : 'none';
+      if (match) found++;
+    });
+    document.getElementById('no-results').style.display = found === 0 ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>
